@@ -1,0 +1,26 @@
+---
+description: Standards UI du template (Tailwind 4, tokens de marque, animations CSS)
+alwaysApply: true
+---
+
+# Règle permanente : interface soignée
+
+Chaque composant doit être beau par défaut, sans alourdir la page.
+
+## Priorités
+
+- Primitives maison dans `src/components/ui` (Button, Card, Input, Label), sans dépendance.
+- Couleurs : uniquement les tokens de `src/index.css` (`primary`, `primary-deep`, `primary-on-dark`, `surface-tint`...). La teinte de marque se règle dans `src/config/site.ts` (`theme.brandHue`). Jamais de beige, crème ou sable : fonds clairs en gris bleuté ou `surface-tint`.
+- Espacement généreux et rythmé ; rayons et ombres alignés sur les tokens (`--shadow-*`).
+- Mobile d'abord ; zones de clic confortables.
+- Animations en CSS seulement : `animate-fade-up`, `reveal`, `reveal-left`, `parallax-y`, `gradient-ring`... Toujours compatibles `prefers-reduced-motion`.
+- Composants serveur par défaut ; un composant client est un petit îlot interactif.
+
+## États
+
+- Prévoir hover, focus-visible, active et disabled.
+- Accessibilité : focus visible, `aria-*`, contrastes lisibles en clair comme en sombre.
+
+## Textes
+
+- Français naturel. Jamais de tiret long (cadratin, demi-cadratin) : parenthèses, deux-points ou deux phrases.
